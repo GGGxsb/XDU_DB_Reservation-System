@@ -1,0 +1,45 @@
+# Maven
+/target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# IDE
+.idea/
+.classpath
+.project
+.settings/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Configuration
+*.properties
+*.yml
+!.gitignore
+!.mvn/wrapper/maven-wrapper.properties
+
+# Generated files
+generated-sources/
+generated-test-sources/
+
+# Testing
+*.test-results/
+coverage/
+
+# Temporary files
+*.tmp
+*.temp

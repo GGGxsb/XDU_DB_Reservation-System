@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅行预订系统</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            padding-top: 2rem;
+            background-color: #f8f9fa;
+        }
+        .card {
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero text-center">
+            <h1 class="display-4">旅行预订系统</h1>
+            <p class="lead">一站式旅行预订服务平台</p>
+        </div>
+
+        <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">首页</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/flights">航班管理</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/hotels">酒店管理</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/buses">大巴管理</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/customers">客户管理</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/reservations">预订管理</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/routes">旅行线路</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">航班管理</h5>
+                        <p class="card-text">管理航班信息，包括添加、更新、删除和查询航班。</p>
+                        <a href="/flights" class="btn btn-primary">进入</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">酒店管理</h5>
+                        <p class="card-text">管理酒店信息，包括添加、更新、删除和查询酒店房间。</p>
+                        <a href="/hotels" class="btn btn-primary">进入</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">大巴管理</h5>
+                        <p class="card-text">管理大巴信息，包括添加、更新、删除和查询大巴车。</p>
+                        <a href="/buses" class="btn btn-primary">进入</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">客户管理</h5>
+                        <p class="card-text">管理客户信息，包括添加、更新、删除和查询客户。</p>
+                        <a href="/customers" class="btn btn-primary">进入</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">预订管理</h5>
+                        <p class="card-text">管理预订信息，包括预订航班、酒店、大巴和查询预订记录。</p>
+                        <a href="/reservations" class="btn btn-primary">进入</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">旅行线路</h5>
+                        <p class="card-text">查询客户的旅行线路和检查预订线路的完整性。</p>
+                        <a href="/routes" class="btn btn-primary">进入</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

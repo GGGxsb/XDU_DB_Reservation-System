@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅行线路管理</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            padding-top: 2rem;
+            background-color: #f8f9fa;
+        }
+        .form-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        .result-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        .success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        .route-step {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+            background-color: #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">首页</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/flights">航班管理</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/hotels">酒店管理</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/buses">大巴管理</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/customers">客户管理</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/reservations">预订管理</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/routes">旅行线路</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <h1 class="mb-4">旅行线路管理</h1>
+
+        <!-- 查询客户旅行线路 -->
+        <div class="form-section">
+            <h2>查询客户旅行线路</h2>
+            <form id="queryRouteForm">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            <label for="custName" class="form-label">客户姓名</label>
+                            <input type="text" class="form-control" id="custName" name="custName" required>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="mb-3">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="btn btn-primary form-control">查询</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- 检查线路完整性 -->
+        <div class="form-section">
+            <h2>检查线路完整性</h2>
+            <form id="checkRouteForm">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            <label for="checkCustName" class="form-label">客户姓名</label>
+                            <input type="text" class="form-control" id="checkCustName" name="custName" required>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="mb-3">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="btn btn-primary form-control">检查</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- 查询结果 -->
+        <div class="result-section" id="resultSection" style="display: none;">
+            <h2>查询结果</h2>
+            <div id="resultContent"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 查询客户旅行线路
+        document.getElementById('queryRouteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const custName = formData.get('custName');
+            
+            fetch(`/api/routes?custName=${custName}`)
+                .then(response => response.json())
+                .then(data => {
+                    displayResult(data, '客户旅行线路');
+                })
+                .catch(error => {
+                    console.error('Error querying route:', error);
+                    displayError('查询线路失败：' + error.message);
+                });
+        });
+
+        // 检查线路完整性
+        document.getElementById('checkRouteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const custName = formData.get('custName');
+            
+            fetch(`/api/routes/check?custName=${custName}`)
+                .then(response => response.json())
+                .then(data => {
+                    displayResult(data, '线路完整性检查结果');
+                })
+                .catch(error => {
+                    console.error('Error checking route:', error);
+                    displayError('检查线路失败：' + error.message);
+                });
+        });
+
+        // 显示结果
+        function displayResult(data, title) {
+            const resultSection = document.getElementById('resultSection');
+            const resultContent = document.getElementById('resultContent');
+            
+            resultContent.innerHTML = `<h3>${title}</h3>`;
+            
+            if (data.error) {
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'alert alert-danger';
+                errorDiv.textContent = data.error;
+                resultContent.appendChild(errorDiv);
+            } else {
+                // 显示旅行线路
+                if (data.route && data.route.length > 0) {
+                    resultContent.innerHTML += '<h4>旅行线路详情：</h4>';
+                    const routeList = document.createElement('div');
+                    data.route.forEach((step, index) => {
+                        const stepDiv = document.createElement('div');
+                        stepDiv.className = 'route-step';
+                        stepDiv.innerHTML = `
+                            <h5>步骤 ${index + 1}: ${getReservationTypeText(step.resvType)}</h5>
+                            <p><strong>关键字:</strong> ${step.resvKey}</p>
+                            ${step.details ? `<p><strong>详情:</strong> ${step.details}</p>` : ''}
+                        `;
+                        routeList.appendChild(stepDiv);
+                    });
+                    resultContent.appendChild(routeList);
+                }
+                
+                // 显示完整性检查结果
+                if (data.isComplete !== undefined) {
+                    const completeDiv = document.createElement('div');
+                    completeDiv.className = `alert ${data.isComplete ? 'alert-success' : 'alert-danger'}`;
+                    completeDiv.innerHTML = `
+                        <h4>线路完整性: ${data.isComplete ? '完整' : '不完整'}</h4>
+                        <p>${data.message}</p>
+                    `;
+                    resultContent.appendChild(completeDiv);
+                }
+            }
+            
+            resultSection.style.display = 'block';
+        }
+
+        // 显示错误
+        function displayError(message) {
+            const resultSection = document.getElementById('resultSection');
+            const resultContent = document.getElementById('resultContent');
+            
+            resultContent.innerHTML = '<div class="alert alert-danger">' + message + '</div>';
+            resultSection.style.display = 'block';
+        }
+
+        // 获取预订类型文本
+        function getReservationTypeText(resvType) {
+            switch(resvType) {
+                case 1: return '航班';
+                case 2: return '酒店';
+                case 3: return '大巴';
+                default: return '未知';
+            }
+        }
+    </script>
+</body>
+</html>
