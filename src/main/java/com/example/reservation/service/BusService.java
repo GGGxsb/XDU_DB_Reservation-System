@@ -22,6 +22,11 @@ public class BusService {
         return busMapper.selectById(location);
     }
 
+    public List<Bus> searchBusesByLocation(String locationKeyword) {
+        return busMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<Bus>()
+            .like("location", locationKeyword));
+    }
+
     public Bus saveBus(Bus bus) {
         if (busMapper.selectById(bus.getLocation()) != null) {
             busMapper.updateById(bus);

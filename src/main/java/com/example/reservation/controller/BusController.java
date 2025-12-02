@@ -21,6 +21,26 @@ public class BusController {
         return new ResponseEntity<>(busService.getAllBuses(), HttpStatus.OK);
     }
 
+    @GetMapping("/search/{locationKeyword}")
+    public ResponseEntity<?> searchBusesByLocation(@PathVariable String locationKeyword) {
+        List<Bus> buses = busService.searchBusesByLocation(locationKeyword);
+        if (buses.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("未找到与'" + locationKeyword + "'相关的公交车信息");
+        }
+        return new ResponseEntity<>(buses, HttpStatus.OK);
+    }
+    
+    @GetMapping("/search")
+    public ResponseEntity<?> searchBusesByLocationParam(@RequestParam String location) {
+        List<Bus> buses = busService.searchBusesByLocation(location);
+        if (buses.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("未找到与'" + location + "'相关的公交车信息");
+        }
+        return new ResponseEntity<>(buses, HttpStatus.OK);
+    }
+
     @GetMapping("/{location}")
     public ResponseEntity<Bus> getBusByLocation(@PathVariable String location) {
         Bus bus = busService.getBusByLocation(location);

@@ -21,6 +21,11 @@ public class CustomerService {
         return customerMapper.selectById(custName);
     }
 
+    public List<Customer> searchCustomersByName(String nameKeyword) {
+        return customerMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<Customer>()
+            .like("custName", nameKeyword));
+    }
+
     public Customer saveCustomer(Customer customer) {
         if (customerMapper.selectById(customer.getCustName()) != null) {
             customerMapper.updateById(customer);

@@ -213,7 +213,16 @@
             const custName = document.getElementById('searchCustName').value;
             
             fetch(`/api/customers/search?custName=${custName}`)
-                .then(response => response.json())
+                .then(response => {
+                    if (response.ok) {
+                        return response.json();
+                    } else {
+                        // 如果响应不是200 OK，尝试解析错误信息
+                        return response.text().then(text => {
+                            throw new Error(text);
+                        });
+                    }
+                })
                 .then(data => {
                     const tableBody = document.getElementById('customerTableBody');
                     tableBody.innerHTML = '';
@@ -240,7 +249,15 @@
                         btn.addEventListener('click', handleDelete);
                     });
                 })
-                .catch(error => console.error('Error searching customers:', error));
+                .catch(error => {
+                    // 显示无结果提示
+                    const tableBody = document.getElementById('customerTableBody');
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="3" class="text-center text-danger">${error.message}</td>
+                        </tr>
+                    `;
+                });
         });
 
         // 编辑按钮点击事件

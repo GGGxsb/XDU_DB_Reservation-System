@@ -24,8 +24,19 @@ public class FlightService {
 
     public List<Flight> getFlightsByRoute(String fromCity, String arivCity) {
         return flightMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<Flight>()
-            .eq("from_city", fromCity)
-            .eq("ariv_city", arivCity));
+            .eq("FromCity", fromCity)
+            .eq("ArivCity", arivCity));
+    }
+
+    public List<Flight> searchFlights(String fromCityKeyword, String arivCityKeyword) {
+        com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<Flight> queryWrapper = new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<>();
+        if (fromCityKeyword != null && !fromCityKeyword.isEmpty()) {
+            queryWrapper.like("FromCity", fromCityKeyword);
+        }
+        if (arivCityKeyword != null && !arivCityKeyword.isEmpty()) {
+            queryWrapper.like("ArivCity", arivCityKeyword);
+        }
+        return flightMapper.selectList(queryWrapper);
     }
 
     public Flight saveFlight(Flight flight) {

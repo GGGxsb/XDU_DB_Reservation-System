@@ -27,6 +27,26 @@ public class CustomerController {
         return customer != null ? ResponseEntity.ok(customer) : ResponseEntity.notFound().build();
     }
 
+    @GetMapping("/search/{nameKeyword}")
+    public ResponseEntity<?> searchCustomersByName(@PathVariable String nameKeyword) {
+        List<Customer> customers = customerService.searchCustomersByName(nameKeyword);
+        if (customers.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("未找到与'" + nameKeyword + "'相关的客户信息");
+        }
+        return new ResponseEntity<>(customers, HttpStatus.OK);
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<?> searchCustomersByNameParam(@RequestParam String custName) {
+        List<Customer> customers = customerService.searchCustomersByName(custName);
+        if (customers.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("未找到与'" + custName + "'相关的客户信息");
+        }
+        return new ResponseEntity<>(customers, HttpStatus.OK);
+    }
+
     @PostMapping
     public ResponseEntity<Customer> createCustomer(@RequestBody Customer customer) {
         return new ResponseEntity<>(customerService.saveCustomer(customer), HttpStatus.CREATED);

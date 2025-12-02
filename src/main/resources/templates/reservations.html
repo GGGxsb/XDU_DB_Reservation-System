@@ -232,7 +232,16 @@
             url = url.slice(0, -1); // 移除最后一个&或?
             
             fetch(url)
-                .then(response => response.json())
+                .then(response => {
+                    if (response.ok) {
+                        return response.json();
+                    } else {
+                        // 如果响应不是200 OK，尝试解析错误信息
+                        return response.text().then(text => {
+                            throw new Error(text);
+                        });
+                    }
+                })
                 .then(data => {
                     const tableBody = document.getElementById('reservationTableBody');
                     tableBody.innerHTML = '';
@@ -242,7 +251,7 @@
                         row.innerHTML = `
                             <td>${reservation.custName}</td>
                             <td>${resvTypeText}</td>
-                            <td>${reservation.resvKey}</td>
+                            <td>${resvTypeText === '航班' ? reservation.resvKey.replace('FL', '') : (resvTypeText === '酒店' ? reservation.resvKey.replace('HT', '') : reservation.resvKey.replace('BS', ''))}</td>
                             <td>
                                 <button class="btn btn-sm btn-danger cancel-btn" data-custname="${reservation.custName}" data-resvtype="${reservation.resvType}" data-resvkey="${reservation.resvKey}">取消预订</button>
                             </td>
@@ -255,7 +264,15 @@
                         btn.addEventListener('click', handleCancel);
                     });
                 })
-                .catch(error => console.error('Error searching reservations:', error));
+                .catch(error => {
+                    // 显示无结果提示
+                    const tableBody = document.getElementById('reservationTableBody');
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="4" class="text-center text-danger">${error.message}</td>
+                        </tr>
+                    `;
+                });
         });
 
         // 取消预订按钮点击事件

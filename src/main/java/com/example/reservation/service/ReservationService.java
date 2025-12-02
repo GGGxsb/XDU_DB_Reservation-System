@@ -36,6 +36,11 @@ public class ReservationService {
         return reservationMapper.findByCustName(custName);
     }
 
+    public List<Reservation> searchReservationsByCustomer(String nameKeyword) {
+        return reservationMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<Reservation>()
+            .like("custName", nameKeyword));
+    }
+
     public List<Reservation> getReservationsByType(int resvType) {
         return reservationMapper.findByResvType(resvType);
     }

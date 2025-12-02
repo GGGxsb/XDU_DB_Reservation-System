@@ -32,6 +32,16 @@ public class FlightController {
         return new ResponseEntity<>(flightService.getFlightsByRoute(fromCity, arivCity), HttpStatus.OK);
     }
 
+    @GetMapping("/search/fuzzy")
+    public ResponseEntity<?> fuzzySearchFlights(@RequestParam(required = false) String fromCity, @RequestParam(required = false) String arivCity) {
+        List<Flight> flights = flightService.searchFlights(fromCity, arivCity);
+        if (flights.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("未找到符合搜索条件的航班信息");
+        }
+        return new ResponseEntity<>(flights, HttpStatus.OK);
+    }
+
     @PostMapping
     public ResponseEntity<Flight> createFlight(@RequestBody Flight flight) {
         return new ResponseEntity<>(flightService.saveFlight(flight), HttpStatus.CREATED);

@@ -28,18 +28,63 @@ public class ReservationController {
     }
 
     @GetMapping("/customer/{custName}")
-    public ResponseEntity<List<Reservation>> getReservationsByCustomer(@PathVariable String custName) {
-        return new ResponseEntity<>(reservationService.getReservationsByCustomer(custName), HttpStatus.OK);
+    public ResponseEntity<?> getReservationsByCustomer(@PathVariable String custName) {
+        List<Reservation> reservations = reservationService.getReservationsByCustomer(custName);
+        if (reservations.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("未找到客户'" + custName + "'的预订记录");
+        }
+        return new ResponseEntity<>(reservations, HttpStatus.OK);
+    }
+
+    @GetMapping("/customer/search/{nameKeyword}")
+    public ResponseEntity<?> searchReservationsByCustomer(@PathVariable String nameKeyword) {
+        List<Reservation> reservations = reservationService.searchReservationsByCustomer(nameKeyword);
+        if (reservations.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("未找到与'" + nameKeyword + "'相关的预订记录");
+        }
+        return new ResponseEntity<>(reservations, HttpStatus.OK);
     }
 
     @GetMapping("/type/{resvType}")
-    public ResponseEntity<List<Reservation>> getReservationsByType(@PathVariable int resvType) {
-        return new ResponseEntity<>(reservationService.getReservationsByType(resvType), HttpStatus.OK);
+    public ResponseEntity<?> getReservationsByType(@PathVariable int resvType) {
+        List<Reservation> reservations = reservationService.getReservationsByType(resvType);
+        if (reservations.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("未找到类型为'" + resvType + "'的预订记录");
+        }
+        return new ResponseEntity<>(reservations, HttpStatus.OK);
     }
 
     @GetMapping("/customer/{custName}/type/{resvType}")
-    public ResponseEntity<List<Reservation>> getReservationsByCustomerAndType(@PathVariable String custName, @PathVariable int resvType) {
-        return new ResponseEntity<>(reservationService.getReservationsByCustomerAndType(custName, resvType), HttpStatus.OK);
+    public ResponseEntity<?> getReservationsByCustomerAndType(@PathVariable String custName, @PathVariable int resvType) {
+        List<Reservation> reservations = reservationService.getReservationsByCustomerAndType(custName, resvType);
+        if (reservations.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("未找到客户'" + custName + "'的类型为'" + resvType + "'的预订记录");
+        }
+        return new ResponseEntity<>(reservations, HttpStatus.OK);
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<?> searchReservations(@RequestParam(required = false) String custName, @RequestParam(required = false) Integer resvType) {
+        List<Reservation> reservations;
+        if (custName != null && resvType != null) {
+            reservations = reservationService.getReservationsByCustomerAndType(custName, resvType);
+        } else if (custName != null) {
+            reservations = reservationService.searchReservationsByCustomer(custName);
+        } else if (resvType != null) {
+            reservations = reservationService.getReservationsByType(resvType);
+        } else {
+            reservations = reservationService.getAllReservations();
+        }
+
+        if (reservations.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("未找到符合搜索条件的预订记录");
+        }
+        return new ResponseEntity<>(reservations, HttpStatus.OK);
     }
 
     @PostMapping

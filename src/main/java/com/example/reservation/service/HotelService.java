@@ -22,6 +22,11 @@ public class HotelService {
         return hotelMapper.selectById(location);
     }
 
+    public List<Hotel> searchHotelsByLocation(String locationKeyword) {
+        return hotelMapper.selectList(new com.baomidou.mybatisplus.core.conditions.query.QueryWrapper<Hotel>()
+            .like("location", locationKeyword));
+    }
+
     public Hotel saveHotel(Hotel hotel) {
         if (hotelMapper.selectById(hotel.getLocation()) != null) {
             hotelMapper.updateById(hotel);

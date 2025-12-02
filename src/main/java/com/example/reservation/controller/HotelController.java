@@ -21,6 +21,26 @@ public class HotelController {
         return new ResponseEntity<>(hotelService.getAllHotels(), HttpStatus.OK);
     }
 
+    @GetMapping("/search/{locationKeyword}")
+    public ResponseEntity<?> searchHotelsByLocation(@PathVariable String locationKeyword) {
+        List<Hotel> hotels = hotelService.searchHotelsByLocation(locationKeyword);
+        if (hotels.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("未找到与'" + locationKeyword + "'相关的酒店信息");
+        }
+        return new ResponseEntity<>(hotels, HttpStatus.OK);
+    }
+    
+    @GetMapping("/search")
+    public ResponseEntity<?> searchHotelsByLocationParam(@RequestParam String location) {
+        List<Hotel> hotels = hotelService.searchHotelsByLocation(location);
+        if (hotels.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("未找到与'" + location + "'相关的酒店信息");
+        }
+        return new ResponseEntity<>(hotels, HttpStatus.OK);
+    }
+
     @GetMapping("/{location}")
     public ResponseEntity<Hotel> getHotelByLocation(@PathVariable String location) {
         Hotel hotel = hotelService.getHotelByLocation(location);
